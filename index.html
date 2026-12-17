@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeachUp</title>
+<meta name="description" content="TeachUp — bo'lajak pedagoglarning shaxsiy kasbiy kompetentligini rivojlantirish platformasi">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='9' fill='%231d9a58'/%3E%3Cpath d='M17 26V10M10 16l7-7 7 7' stroke='%23fff' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fc,#0c1426);--card:light-dark(#fff,#131e36);--ink:light-dark(#0f1b33,#e8eefc);--mut:light-dark(#5a6680,#9aa8c4);--line:light-dark(#dfe5f0,#243252);--navy:light-dark(#13306b,#2f5bd3);--navy2:light-dark(#0c2150,#0a1838);--green:light-dark(#1d9a58,#35c47a);--gsoft:light-dark(#e3f6ec,#123526);--red:light-dark(#d33b3b,#f06b6b);--rsoft:light-dark(#fde8e8,#3a1a1f);--yel:light-dark(#d99a00,#f3c03e);--ysoft:light-dark(#fff4d6,#3a3013);--bsoft:light-dark(#e8eefc,#1a2950)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(26px,3.4vw,38px)}h2{font-size:22px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:600}
+.btn.g{background:var(--green)}.btn.o{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.L0{background:var(--rsoft);color:var(--red)}.L1{background:var(--ysoft);color:var(--yel)}.L2{background:var(--gsoft);color:var(--green)}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.grid{display:grid;gap:16px}
+.bar{height:10px;border-radius:99px;background:var(--bsoft);overflow:hidden}.bar>i{display:block;height:100%;background:var(--green);border-radius:99px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:15px}th{font-size:13px;color:var(--mut);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+
+
+
+header.top{background:var(--navy);color:#fff;padding:12px max(16px,3vw);display:flex;align-items:center;gap:14px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px Manrope,sans-serif;color:#fff;text-decoration:none}
+.who{display:flex;align-items:center;gap:10px;font-size:15px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-weight:700}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav.side{padding:20px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;align-self:start}
+nav.side a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;min-height:44px}
+nav.side a:hover{background:var(--bsoft)}nav.side a.on{background:var(--navy);color:#fff}
+nav.side svg{width:22px;height:22px;flex:none}
+main{padding:24px max(16px,2.5vw) 100px}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr)}nav.side{position:fixed;bottom:0;left:0;right:0;top:auto;flex-direction:row;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px;z-index:5;gap:0}nav.side a{flex-direction:column;gap:2px;font-size:11px;padding:6px 4px;flex:1;justify-content:center;text-align:center}nav.side a span.t{display:block;max-width:70px;line-height:1.15}.who .nm{display:none}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;z-index:9;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}}
+.welcome{background:var(--navy);color:#fff;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.welcome .bar{background:#ffffff2e}.welcome .bar>i{background:#5be39a}
+.welcome .big{font:800 46px Manrope,sans-serif}
+.cards5{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;min-height:150px}
+.sec:hover{border-color:var(--navy)}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--bsoft);display:grid;place-items:center;color:var(--navy)}
+.ico svg{width:24px;height:24px}
+.path{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1.5px solid var(--line)}
+.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none;background:var(--bsoft)}
+.step.done .n{background:var(--green);color:#fff}.step.next{border-color:var(--navy);background:var(--bsoft)}.step.lock{opacity:.55}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.bdg{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--gsoft);font-weight:600;font-size:14px}
+.bdg.off{background:var(--bsoft);color:var(--mut);font-weight:500}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+
+.likert{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.likert button{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:13px;line-height:1.15;padding:4px}
+.likert button b{display:block;font-size:17px}
+.likert button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.q{padding:16px 0;border-bottom:1px solid var(--line)}
+.steps4{display:flex;gap:6px}.steps4 i{flex:1;height:8px;border-radius:9px;background:var(--bsoft)}.steps4 i.on{background:var(--green)}
+.err{color:var(--red);font-weight:600;margin-top:10px}
+.opt{display:block;width:100%;text-align:left;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);margin-top:10px;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.pick{border-color:var(--navy);background:var(--bsoft)}
+.opt.ok{border-color:var(--green);background:var(--gsoft)}.opt.no{border-color:var(--red);background:var(--rsoft)}
+.cons{border-left:4px solid var(--navy);padding:12px 16px;background:var(--bsoft);border-radius:0 12px 12px 0;margin-top:14px}
+.scene{background:var(--navy);color:#fff;border-radius:18px;overflow:hidden}
+.scene .txt{padding:20px 22px;font-size:17px}
+.crit{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.kpi{font:800 34px Manrope,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.crit{grid-template-columns:110px minmax(0,1fr) 36px}}
+.note{background:var(--ysoft);border-radius:12px;padding:12px 14px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+
+[hidden]{display:none!important}
+a{color:var(--navy)}
+.demobar{background:var(--ysoft);color:var(--ink);font-size:14px;padding:8px max(16px,3vw);display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.demobar button{min-height:34px;padding:4px 12px}
+header.top .out{background:transparent;border:1.5px solid #ffffff55;color:#fff;min-height:38px;padding:6px 14px;border-radius:10px;font-weight:600}
+body.noauth nav.side,body.noauth .who{display:none}
+body.noauth .shell{grid-template-columns:minmax(0,1fr)}
+.auth{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:1040px;margin:10px auto}
+.authside{background:var(--navy);color:#dfe8ff;border-radius:18px;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;min-height:260px;background-image:radial-gradient(circle at 85% 15%,#1d9a5866 0 90px,transparent 91px),radial-gradient(circle at 70% 40%,#ffffff14 0 140px,transparent 141px)}
+@media(max-width:800px){.auth{grid-template-columns:minmax(0,1fr)}.authside{min-height:160px;padding:22px}}
+.tn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--bsoft);font-size:13px;font-weight:700}
+.tn.ok{background:var(--green);color:#fff}
+.sm2{min-height:36px!important;padding:4px 12px!important}
+.thb{background:none;border:0;color:inherit;font-weight:600;padding:0;min-height:32px;font-size:13px}
+.lnk{background:none;border:0;color:var(--navy);font-weight:700;padding:0;text-align:left;text-decoration:underline;min-height:32px}
+summary{cursor:pointer;padding:6px 0}
+.indet{width:40%!important;animation:ind 1.2s infinite ease-in-out}
+@keyframes ind{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+
+</style>
+</head>
+<body class="noauth">
+<div class="demobar" id="demoBar" hidden><span><b>Demo rejimi</b> — Supabase ulanmagan, ma'lumotlar faqat shu brauzerda saqlanadi.</span><button class="btn o" id="demoReset">Demo ma'lumotlarini tiklash</button></div>
+<header class="top">
+  <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#1d9a58"/><path d="M17 26V10M10 16l7-7 7 7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>TeachUp</a>
+  <div class="who"><span class="nm" id="whoName"></span><span class="av" id="whoAv"></span><button class="out" id="logout">Chiqish</button></div>
+</header>
+<div class="shell">
+  <nav class="side" id="side"></nav>
+  <main id="app"><p class="mut">Yuklanmoqda…</p></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
